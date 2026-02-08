@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رمضان مبارك بيون</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background: radial-gradient(circle at top,#0b1d2a,#000814);
+  font-family:'Cairo', sans-serif;
+  overflow:hidden;
+  color:white;
+  text-align:center;
+}
+
+/* النجوم */
+#stars{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+}
+
+/* الجملة الأولى */
+.intro{
+  position:absolute;
+  top:45%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  font-size:26px;
+  opacity:0;
+  transition:1.2s;
+  text-shadow:0 0 15px #fff;
+}
+
+/* جملة اضغطي على الهلال */
+.hint{
+  position:absolute;
+  top:52%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  font-size:18px;
+  opacity:0;
+  transition:1s;
+}
+
+/* الهلال */
+.moon{
+  position:absolute;
+  top:18%;
+  left:50%;
+  transform:translateX(-50%);
+  width:130px;
+  height:130px;
+  border-radius:50%;
+  background:#ffd369;
+  box-shadow:
+    -35px 0 0 0 #000814,
+    0 0 35px rgba(255,211,105,0.9),
+    inset 0 0 15px rgba(255,255,255,0.4);
+  opacity:0;
+  transition:1s;
+  cursor:pointer;
+}
+
+/* الوميض */
+.flash{
+  position:absolute;
+  top:18%;
+  left:50%;
+  transform:translateX(-50%);
+  width:260px;
+  height:260px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(255,211,105,0.5), transparent 70%);
+  opacity:0;
+  transition:0.8s;
+}
+
+/* رسالة رمضان */
+.message{
+  position:absolute;
+  top:60%;
+  left:50%;
+  transform:translate(-50%,-50%) scale(0.8);
+  opacity:0;
+  transition:1s;
+  width:90%;
+}
+
+.message h1{
+  font-size:42px;
+  font-weight:900;
+  text-shadow:0 0 20px rgba(255,211,105,0.8);
+}
+
+.message h2{
+  font-size:28px;
+  color:#ffd369;
+  margin-top:10px;
+}
+
+.show{opacity:1;}
+.showText{
+  opacity:1;
+  transform:translate(-50%,-50%) scale(1);
+}
+
+@media(min-width:768px){
+  .intro{font-size:38px;}
+  .message h1{font-size:70px;}
+  .message h2{font-size:42px;}
+}
+</style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="intro" id="intro">هذا ثالث رمضان ونحن سوا</div>
+<div class="hint" id="hint">اكبسي على الهلال 🌙</div>
+
+<div class="flash" id="flash"></div>
+<div class="moon" id="moon"></div>
+
+<div class="message" id="msg">
+  <h1>رمضان مبارك</h1>
+  <h2>بيون</h2>
+</div>
+
+<script>
+// النجوم
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+
+function resize(){
+  canvas.width = innerWidth;
+  canvas.height = innerHeight;
+}
+resize();
+addEventListener("resize",resize);
+
+const stars=[];
+for(let i=0;i<120;i++){
+  stars.push({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    r:Math.random()*1.5+0.5,
+    s:Math.random()*0.4+0.2
+  });
+}
+
+function drawStars(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="white";
+  for(const s of stars){
+    ctx.beginPath();
+    ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fill();
+    s.y+=s.s;
+    if(s.y>canvas.height){
+      s.y=0;
+      s.x=Math.random()*canvas.width;
+    }
+  }
+  requestAnimationFrame(drawStars);
+}
+drawStars();
+
+// الترتيب
+const intro = document.getElementById("intro");
+const hint  = document.getElementById("hint");
+const moon  = document.getElementById("moon");
+const flash = document.getElementById("flash");
+const msg   = document.getElementById("msg");
+
+// تظهر الجملة الأولى
+setTimeout(()=>intro.classList.add("show"),300);
+
+// تختفي
+setTimeout(()=>intro.style.opacity=0,3000);
+
+// تظهر فقط جملة (اكبسي على الهلال)
+setTimeout(()=>hint.classList.add("show"),3400);
+
+// يظهر الهلال
+setTimeout(()=>moon.classList.add("show"),3800);
+
+// عند الضغط
+moon.addEventListener("click",()=>{
+  flash.classList.add("show");
+  msg.classList.add("showText");
+  hint.style.opacity=0;
+});
+</script>
+
+</body>
+</html>
